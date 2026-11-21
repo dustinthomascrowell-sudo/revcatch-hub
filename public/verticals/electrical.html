@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricians & Electrical Services | RevCatch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a0a; color: #fff; }
+  .hero { background: linear-gradient(135deg, #0a0f1a 0%, #0a1520 50%, #0a0a0a 100%); min-height: 100vh; display: flex; align-items: center; padding: 60px 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); border-radius: 50px; padding: 8px 20px; font-size: 13px; color: #3b82f6; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 32px; }
+  .badge::before { content: '\26A1'; font-size: 16px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px; }
+  h1 span { color: #3b82f6; }
+  .subtitle { font-size: 1.25rem; color: #9ca3af; line-height: 1.6; max-width: 600px; margin-bottom: 48px; }
+  .stats { display: flex; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
+  .stat-num { font-size: 2.5rem; font-weight: 800; color: #3b82f6; line-height: 1; }
+  .stat-label { font-size: 0.85rem; color: #6b7280; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: #3b82f6; color: #fff; padding: 16px 36px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s; }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.4); }
+  .btn-secondary { border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 16px 36px; border-radius: 8px; font-weight: 600; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s; }
+  .btn-secondary:hover { border-color: #3b82f6; color: #3b82f6; }
+  .phone-num { font-size: 1.4rem; font-weight: 700; color: #3b82f6; }
+  .features { background: #111; padding: 80px 20px; }
+  .features h2 { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 60px; }
+  .features h2 span { color: #3b82f6; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #1a1a1a; border: 1px solid #222; border-radius: 16px; padding: 32px; transition: all 0.3s; }
+  .card:hover { border-color: #3b82f6; transform: translateY(-4px); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+  .card p { color: #9ca3af; line-height: 1.6; }
+  .cta-section { background: #0a0f1a; padding: 80px 20px; text-align: center; }
+  .cta-section h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 20px; }
+  .cta-section p { color: #9ca3af; font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; }
+  .footer { background: #000; border-top: 1px solid #1a1a1a; padding: 40px 20px; text-align: center; color: #4b5563; font-size: 0.9rem; }
+  .footer strong { color: #3b82f6; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="container">
+    <div class="badge">RevCatch for Electricians</div>
+    <h1>Running Wire While<br><span>Missing Calls?</span></h1>
+    <p class="subtitle">You can't answer your phone in a panel box. But new customers calling about breaker failures, panel upgrades, or new construction won't wait. <strong>Mike answers every call</strong>, qualifies the job, and books it.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">$850</div><div class="stat-label">Avg value of a missed electrical job</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Mike answers</div></div>
+      <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Setup cost</div></div>
+    </div>
+    <div class="cta-group">
+      <a href="tel:+18882966230" class="btn-primary">&#128222; Hear Mike Live</a>
+      <a href="mailto:dustin@revcatchparts.com?subject=Electrician Demo" class="btn-secondary">Get a Free Demo &rarr;</a>
+    </div>
+    <p style="margin-top:24px; color:#6b7280; font-size:0.9rem;">Call the demo line: <span class="phone-num">+1 (888) 296-6230</span></p>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Built for <span>Electrical Contractors</span></h2>
+  <div class="grid">
+    <div class="card"><div class="card-icon">&#9889;</div><h3>Emergency Call Triage</h3><p>No power, burning smell, tripped breaker — Mike identifies true emergencies and flags them for immediate callback, so you prioritize right.</p></div>
+    <div class="card"><div class="card-icon">&#127959;</div><h3>New Construction Quotes</h3><p>Mike asks square footage, panel type, circuit count — capturing everything you need to give a real quote without a callback.</p></div>
+    <div class="card"><div class="card-icon">&#128268;</div><h3>EV Charger Installs</h3><p>Huge market, lots of calls. Mike handles the EV charger inquiry flow end to end — make, model, panel capacity, appointment booked.</p></div>
+    <div class="card"><div class="card-icon">&#128203;</div><h3>Permit & Inspection Jobs</h3><p>Mike explains your process, sets timelines, and books inspection-ready jobs — no confusion, no callbacks needed.</p></div>
+    <div class="card"><div class="card-icon">&#127970;</div><h3>Commercial & Industrial</h3><p>Multi-phase service, commercial retrofits, panel upgrades — Mike routes complex commercial inquiries to you with full job details.</p></div>
+    <div class="card"><div class="card-icon">&#128202;</div><h3>Every Lead Captured</h3><p>Name, number, address, job type, urgency level — your lead database builds itself. No sticky notes, no forgotten call-backs.</p></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Your License is Worth Too Much to Lose Jobs to Voicemail</h2>
+  <p>You spent years getting licensed. Every missed call is a job that walks to an unlicensed guy who answered. Mike makes sure that never happens again.</p>
+  <a href="mailto:dustin@revcatchparts.com?subject=Electrician%20RevCatch%20Demo" class="btn-primary" style="display:inline-flex;">Start Capturing Every Lead &rarr;</a>
+</section>
+
+<footer class="footer">
+  <p>Powered by <strong>RevCatch</strong> | AI Phone Agent for Local Businesses | <a href="tel:+18882966230" style="color:#3b82f6;">+1 (888) 296-6230</a></p>
+  <p style="margin-top:8px;">&copy; 2026 Diesel Dust Inc. All rights reserved.</p>
+</footer>
+</body>
+</html>
