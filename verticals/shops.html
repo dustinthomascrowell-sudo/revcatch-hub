@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RevCatch Shops — Portal for Shop Owners</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0d;color:#fff}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 60px;border-bottom:1px solid #1a1a1a;flex-wrap:wrap;gap:16px}
+  .logo{font-size:24px;font-weight:800;letter-spacing:-1px}
+  .logo span{color:#E63946}
+  nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:14px}
+  nav a:hover{color:#fff}
+  .hero{text-align:center;padding:100px 40px 60px;max-width:800px;margin:0 auto}
+  h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+  h1 em{color:#E63946;font-style:normal}
+  .sub{font-size:18px;color:#888;max-width:520px;margin:0 auto 48px;line-height:1.6}
+  .verticals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1100px;margin:0 auto 80px;padding:0 40px}
+  .vcard{background:#111;border:1px solid #1e1e1e;border-radius:16px;padding:32px;text-decoration:none;color:#fff;transition:transform .2s,border-color .2s;display:block}
+  .vcard:hover{transform:translateY(-4px)}
+  .vcard-icon{font-size:36px;margin-bottom:16px}
+  .vcard-title{font-size:20px;font-weight:800;margin-bottom:8px}
+  .vcard-desc{color:#666;font-size:14px;line-height:1.5;margin-bottom:16px}
+  .vcard-link{font-size:13px;font-weight:600;text-decoration:none}
+  .portal-cta{text-align:center;padding:80px 40px;background:#080808}
+  .portal-cta h2{font-size:40px;font-weight:900;letter-spacing:-1px;margin-bottom:16px}
+  .portal-cta p{color:#666;font-size:17px;margin-bottom:36px}
+  .btn-primary{background:#E63946;color:#fff;padding:16px 36px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;display:inline-block}
+  .btn-primary:hover{background:#c62833}
+  footer{text-align:center;padding:40px;border-top:1px solid #1a1a1a;color:#444;font-size:13px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Rev<span>Catch</span> <span style="color:#666;font-weight:400;font-size:16px">Shops</span></div>
+  <div>
+    <a href="/repair-shops">Auto Repair</a>
+    <a href="/hvac">HVAC</a>
+    <a href="/plumbing">Plumbing</a>
+    <a href="/junk-removal">Junk Removal</a>
+    <a href="/roofing">Roofing</a>
+    <a href="/towing">Towing</a>
+    <a href="/cars">Auto Dealers</a>
+  </div>
+</nav>
+<div class="hero">
+  <h1>RevCatch Works for <em>Your Trade</em></h1>
+  <p class="sub">AI phone agents built for the trades. Mike answers every missed call, captures the lead, and texts you instantly — 24/7.</p>
+</div>
+<div class="verticals">
+  <a href="/repair-shops" class="vcard" style="border-color:#E6394644">
+    <div class="vcard-icon">🔧</div>
+    <div class="vcard-title">Auto Repair Shops</div>
+    <div class="vcard-desc">Never miss a service appointment call. Mike captures oil changes, brake jobs, and engine work before they call the shop down the street.</div>
+    <span class="vcard-link" style="color:#E63946">Learn more →</span>
+  </a>
+  <a href="/hvac" class="vcard" style="border-color:#0A74DA44">
+    <div class="vcard-icon">❄️</div>
+    <div class="vcard-title">HVAC Companies</div>
+    <div class="vcard-desc">Handle the summer and winter surge without missing a single AC or furnace call. Mike triages emergencies instantly.</div>
+    <span class="vcard-link" style="color:#0A74DA">Learn more →</span>
+  </a>
+  <a href="/plumbing" class="vcard" style="border-color:#00897B44">
+    <div class="vcard-icon">🚰</div>
+    <div class="vcard-title">Plumbing Companies</div>
+    <div class="vcard-desc">From burst pipes to routine service, Mike captures every caller and flags true emergencies so you can prioritize dispatch.</div>
+    <span class="vcard-link" style="color:#00897B">Learn more →</span>
+  </a>
+  <a href="/junk-removal" class="vcard" style="border-color:#F57C0044">
+    <div class="vcard-icon">🚛</div>
+    <div class="vcard-title">Junk Removal</div>
+    <div class="vcard-desc">Get job size, item types, and location before you call back. Send the right truck and crew every time.</div>
+    <span class="vcard-link" style="color:#F57C00">Learn more →</span>
+  </a>
+  <a href="/roofing" class="vcard" style="border-color:#6D4C4144">
+    <div class="vcard-icon">🏠</div>
+    <div class="vcard-title">Roofing Companies</div>
+    <div class="vcard-desc">Storm surge or slow season, Mike captures every estimate request with damage details and insurance status pre-collected.</div>
+    <span class="vcard-link" style="color:#a07060">Learn more →</span>
+  </a>
+  <a href="/towing" class="vcard" style="border-color:#FFC10744">
+    <div class="vcard-icon">🚗</div>
+    <div class="vcard-title">Towing Companies</div>
+    <div class="vcard-desc">Stranded drivers call multiple companies. Mike answers first, gets the location, and you're the one that gets dispatched.</div>
+    <span class="vcard-link" style="color:#FFC107">Learn more →</span>
+  </a>
+  <a href="/cars" class="vcard" style="border-color:#4a90d944">
+    <div class="vcard-icon">🚘</div>
+    <div class="vcard-title">Auto Dealers</div>
+    <div class="vcard-desc">Your best buyers call after hours. Mike captures their vehicle interest and your team follows up with a warm lead first thing.</div>
+    <span class="vcard-link" style="color:#4a90d9">Learn more →</span>
+  </a>
+</div>
+<div class="portal-cta">
+  <h2>$497/month. Live the Same Day.</h2>
+  <p>No contracts. No per-call fees. No setup costs. Just Mike, answering every call.</p>
+  <a href="tel:18882966230" class="btn-primary">Call for a Free Demo →</a>
+</div>
+<footer>© 2026 RevCatch · revcatchparts.com · AI Phone Agents for Trades</footer>
+</body>
+</html>
