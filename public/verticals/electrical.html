@@ -3,82 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Electricians & Electrical Services | RevCatch</title>
+<title>RevCatch for Electricians — Mike Answers Every Missed Call</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0a0a; color: #fff; }
-  .hero { background: linear-gradient(135deg, #0a0f1a 0%, #0a1520 50%, #0a0a0a 100%); min-height: 100vh; display: flex; align-items: center; padding: 60px 20px; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); border-radius: 50px; padding: 8px 20px; font-size: 13px; color: #3b82f6; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 32px; }
-  .badge::before { content: '\26A1'; font-size: 16px; }
-  h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 24px; }
-  h1 span { color: #3b82f6; }
-  .subtitle { font-size: 1.25rem; color: #9ca3af; line-height: 1.6; max-width: 600px; margin-bottom: 48px; }
-  .stats { display: flex; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
-  .stat-num { font-size: 2.5rem; font-weight: 800; color: #3b82f6; line-height: 1; }
-  .stat-label { font-size: 0.85rem; color: #6b7280; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn-primary { background: #3b82f6; color: #fff; padding: 16px 36px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s; }
-  .btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.4); }
-  .btn-secondary { border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 16px 36px; border-radius: 8px; font-weight: 600; font-size: 1.1rem; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s; }
-  .btn-secondary:hover { border-color: #3b82f6; color: #3b82f6; }
-  .phone-num { font-size: 1.4rem; font-weight: 700; color: #3b82f6; }
-  .features { background: #111; padding: 80px 20px; }
-  .features h2 { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 60px; }
-  .features h2 span { color: #3b82f6; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
-  .card { background: #1a1a1a; border: 1px solid #222; border-radius: 16px; padding: 32px; transition: all 0.3s; }
-  .card:hover { border-color: #3b82f6; transform: translateY(-4px); }
-  .card-icon { font-size: 2.5rem; margin-bottom: 20px; }
-  .card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
-  .card p { color: #9ca3af; line-height: 1.6; }
-  .cta-section { background: #0a0f1a; padding: 80px 20px; text-align: center; }
-  .cta-section h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 20px; }
-  .cta-section p { color: #9ca3af; font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; }
-  .footer { background: #000; border-top: 1px solid #1a1a1a; padding: 40px 20px; text-align: center; color: #4b5563; font-size: 0.9rem; }
-  .footer strong { color: #3b82f6; }
+  :root {
+    --accent: #F9A825;
+    --accent-dark: #F57F17;
+    --accent-light: rgba(249,168,37,0.12);
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --surface2: #1a1a1a;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,13,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+  .nav-logo span { color: #e53935; }
+  .nav-cta { background: var(--accent); color: #000; padding: 8px 20px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; }
+  .hero { position: relative; overflow: hidden; padding: 100px 24px 80px; text-align: center; background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(249,168,37,0.12) 0%, transparent 70%); }
+  .eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(249,168,37,0.1); border: 1px solid rgba(249,168,37,0.25); padding: 4px 14px; border-radius: 20px; margin-bottom: 24px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; max-width: 720px; margin: 0 auto 20px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 500px; margin: 0 auto 36px; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #000; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 1rem; }
+  .btn-secondary { background: transparent; color: var(--text); padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 1rem; border: 1px solid var(--border); }
+  .trust { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 24px; text-align: center; }
+  .trust p { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; }
+  .card-icon { font-size: 1.6rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 0.9rem; color: var(--muted); }
+  .demo-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 700px) { .demo-wrap { grid-template-columns: 1fr; } }
+  .demo-phone { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px; }
+  .demo-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .demo-avatar { width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000; font-size: 0.85rem; flex-shrink: 0; }
+  .demo-name { font-weight: 600; font-size: 0.95rem; }
+  .demo-time { font-size: 0.75rem; color: var(--muted); }
+  .bubble { border-radius: 14px; padding: 12px 16px; font-size: 0.88rem; line-height: 1.5; margin-bottom: 10px; max-width: 85%; }
+  .bubble.incoming { background: var(--surface2); color: var(--text); border-bottom-left-radius: 4px; }
+  .msg-out { background: var(--accent); color: #000; margin-left: auto; border-radius: 14px; border-bottom-right-radius: 4px; padding: 12px 16px; font-size: 0.88rem; line-height: 1.5; margin-bottom: 10px; max-width: 85%; font-weight: 500; }
+  .bubble-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+  .demo-bullets li { font-size: 0.95rem; color: var(--muted); margin-bottom: 10px; padding-left: 8px; list-style: none; }
+  .demo-bullets li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+  .stats { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 60px 24px; }
+  .stats-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+  @media (max-width: 600px) { .stats-inner { grid-template-columns: 1fr; } }
+  .stat-num { font-size: 2.6rem; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(249,168,37,0.12); border: 1px solid rgba(249,168,37,0.3); color: var(--accent); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-text h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .step-text p { font-size: 0.85rem; color: var(--muted); }
+  .detail-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+  .detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .detail-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+  .detail-card p { font-size: 0.85rem; color: var(--muted); }
+  .faq-list { margin-top: 32px; display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; }
+  .faq-item h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+  .faq-item p { font-size: 0.88rem; color: var(--muted); }
+  .cta-section { position: relative; overflow: hidden; padding: 100px 24px; text-align: center; background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(249,168,37,0.12) 0%, transparent 70%); }
+  .cta-section h2 { margin-bottom: 16px; }
+  .cta-sub { font-size: 1rem; color: var(--muted); margin-bottom: 36px; }
+  footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  .footer-logo { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .footer-logo span { color: #e53935; }
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="nav-logo"><span>Rev</span>Catch</div>
+  <a class="nav-cta" href="https://revcatchparts.com/start?product=electrical">Start Free Trial</a>
+</nav>
+
 <section class="hero">
-  <div class="container">
-    <div class="badge">RevCatch for Electricians</div>
-    <h1>Running Wire While<br><span>Missing Calls?</span></h1>
-    <p class="subtitle">You can't answer your phone in a panel box. But new customers calling about breaker failures, panel upgrades, or new construction won't wait. <strong>Mike answers every call</strong>, qualifies the job, and books it.</p>
-    <div class="stats">
-      <div class="stat"><div class="stat-num">$850</div><div class="stat-label">Avg value of a missed electrical job</div></div>
-      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Mike answers</div></div>
-      <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Setup cost</div></div>
-    </div>
-    <div class="cta-group">
-      <a href="tel:+18882966230" class="btn-primary">&#128222; Hear Mike Live</a>
-      <a href="mailto:dustin@revcatchparts.com?subject=Electrician Demo" class="btn-secondary">Get a Free Demo &rarr;</a>
-    </div>
-    <p style="margin-top:24px; color:#6b7280; font-size:0.9rem;">Call the demo line: <span class="phone-num">+1 (888) 296-6230</span></p>
+  <div class="eyebrow">For Electrical Contractors</div>
+  <h1>You're in a panel. <em>Mike's got the phone.</em></h1>
+  <p class="hero-sub">Every missed call is a job you're handing to the next electrician on Google. RevCatch's AI agent Mike answers 24/7 — captures the lead, qualifies the job, texts you the details.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://revcatchparts.com/start?product=electrical">Start Your Free Trial</a>
+    <a class="btn-secondary" href="#demo">See How It Works</a>
   </div>
 </section>
 
-<section class="features">
-  <h2>Built for <span>Electrical Contractors</span></h2>
-  <div class="grid">
-    <div class="card"><div class="card-icon">&#9889;</div><h3>Emergency Call Triage</h3><p>No power, burning smell, tripped breaker — Mike identifies true emergencies and flags them for immediate callback, so you prioritize right.</p></div>
-    <div class="card"><div class="card-icon">&#127959;</div><h3>New Construction Quotes</h3><p>Mike asks square footage, panel type, circuit count — capturing everything you need to give a real quote without a callback.</p></div>
-    <div class="card"><div class="card-icon">&#128268;</div><h3>EV Charger Installs</h3><p>Huge market, lots of calls. Mike handles the EV charger inquiry flow end to end — make, model, panel capacity, appointment booked.</p></div>
-    <div class="card"><div class="card-icon">&#128203;</div><h3>Permit & Inspection Jobs</h3><p>Mike explains your process, sets timelines, and books inspection-ready jobs — no confusion, no callbacks needed.</p></div>
-    <div class="card"><div class="card-icon">&#127970;</div><h3>Commercial & Industrial</h3><p>Multi-phase service, commercial retrofits, panel upgrades — Mike routes complex commercial inquiries to you with full job details.</p></div>
-    <div class="card"><div class="card-icon">&#128202;</div><h3>Every Lead Captured</h3><p>Name, number, address, job type, urgency level — your lead database builds itself. No sticky notes, no forgotten call-backs.</p></div>
+<div class="trust">
+  <p>Works for residential &amp; commercial electrical · No app to install · Live in 24 hours</p>
+</div>
+
+<section class="section">
+  <div class="section-label">The Problem</div>
+  <h2>Electrical contractors lose jobs on the phone every day.</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>You're inside a panel, not checking your phone</h3>
+      <p>You can't answer mid-job. The caller doesn't wait — they hit the next result on Google and book same-day.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📞</div>
+      <h3>Electrical calls are urgent</h3>
+      <p>Someone with a tripping breaker or a dead circuit isn't leaving a voicemail. They need someone now — and they'll find someone.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💸</div>
+      <h3>Every call is a potential $300–$8,000+ job</h3>
+      <p>Panel upgrades, EV charger installs, rewires, commercial work — the big jobs are calling while you're finishing the last one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="section" style="padding-top: 0;">
+  <div class="demo-wrap">
+    <div>
+      <div class="section-label">Live Demo</div>
+      <h2>Mike handles it while you work.</h2>
+      <ul class="demo-bullets" style="margin-top: 20px;">
+        <li>Answers in 2 rings, 24/7/365</li>
+        <li>Qualifies the job — residential or commercial, type of work, urgency</li>
+        <li>Captures their name and callback number</li>
+        <li>Texts you a summary the second they hang up</li>
+        <li>Follows up automatically if you don't respond</li>
+      </ul>
+    </div>
+    <div class="demo-phone">
+      <div class="demo-header">
+        <div class="demo-avatar">RC</div>
+        <div>
+          <div class="demo-name">Bright Wire Electric · 2:17 PM</div>
+          <div class="demo-time">Missed call captured by Mike</div>
+        </div>
+      </div>
+      <div class="bubble-label">Caller</div>
+      <div class="bubble incoming">Hi — I'm trying to get a Level 2 EV charger installed in my garage. Can you give me a quote?</div>
+      <div class="bubble-label">Mike (AI)</div>
+      <div class="bubble incoming">We can definitely help with that. Is this a residential home, and what city are you in?</div>
+      <div class="bubble-label">Caller</div>
+      <div class="bubble incoming">Yeah, residential. We're in Encino — 4821 Lindley Ave. The panel is in the garage already.</div>
+      <div class="bubble-label">Text to you</div>
+      <div class="msg-out">New lead: David · EV Level 2 charger install · 4821 Lindley Ave Encino · Panel in garage · 818-555-0162</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">78%</div>
+      <div class="stat-label">of callers won't leave a voicemail</div>
+    </div>
+    <div>
+      <div class="stat-num">$297</div>
+      <div class="stat-label">per month — less than one lost job</div>
+    </div>
+    <div>
+      <div class="stat-num">24hr</div>
+      <div class="stat-label">to go live — no tech skills needed</div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-label">How It Works</div>
+  <h2>Three steps. Live in a day.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <h3>Forward your missed calls to Mike</h3>
+        <p>One call-forwarding rule on your phone. Takes 2 minutes. No new number needed.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <h3>Mike qualifies every caller</h3>
+        <p>Asks the right questions for electrical work — job type, residential or commercial, urgency, location.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <h3>You get a text with the lead</h3>
+        <p>Name, number, job type, and location — in your pocket before the caller even hangs up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="section-label">What You Get</div>
+  <h2>Everything Mike does for your company.</h2>
+  <div class="detail-cards">
+    <div class="detail-card">
+      <h3>24/7 Call Answering</h3>
+      <p>Mike answers every missed call — nights, weekends, holidays. No call goes to voicemail.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Electrical-Specific Qualifying</h3>
+      <p>Trained to ask about job type, residential or commercial, panel location, urgency — the info you need to quote accurately.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Instant Lead Texts</h3>
+      <p>You get a text summary the moment the call ends. Never dig through voicemail again.</p>
+    </div>
+    <div class="detail-card">
+      <h3>SMS Follow-Up</h3>
+      <p>Mike texts the caller after the call with a confirmation. Keeps them warm while you finish the job.</p>
+    </div>
+    <div class="detail-card">
+      <h3>No App, No Hardware</h3>
+      <p>Works on your existing phone line. Setup is a forwarding rule — that's it.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Live in 24 Hours</h3>
+      <p>We configure Mike for your business. You're capturing leads by tomorrow morning.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="section-label">FAQ</div>
+  <h2>Questions electrical contractors ask us.</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Do I need to change my phone number?</h3>
+      <p>No. You keep your number. You set up call forwarding on your phone so missed calls go to Mike. Takes about 2 minutes.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What if I'm available and want to answer myself?</h3>
+      <p>Mike only kicks in when you don't pick up. If you answer, it's just you and the caller — Mike stays out of it.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can Mike schedule appointments?</h3>
+      <p>Right now Mike captures and qualifies leads — you close and schedule. Appointment booking is on the roadmap.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is there a contract?</h3>
+      <p>No contracts. Month-to-month. Cancel anytime.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How much does it cost?</h3>
+      <p>$297/month. One EV charger install or panel upgrade pays for a year of Mike.</p>
+    </div>
   </div>
 </section>
 
 <section class="cta-section">
-  <h2>Your License is Worth Too Much to Lose Jobs to Voicemail</h2>
-  <p>You spent years getting licensed. Every missed call is a job that walks to an unlicensed guy who answered. Mike makes sure that never happens again.</p>
-  <a href="mailto:dustin@revcatchparts.com?subject=Electrician%20RevCatch%20Demo" class="btn-primary" style="display:inline-flex;">Start Capturing Every Lead &rarr;</a>
+  <div class="section-label">Get Started</div>
+  <h2>Stop losing jobs while you're on jobs.</h2>
+  <p class="cta-sub">Start your free trial. Live in 24 hours. No contracts.</p>
+  <a class="btn-primary" href="https://revcatchparts.com/start?product=electrical">Start Your Free Trial</a>
 </section>
 
-<footer class="footer">
-  <p>Powered by <strong>RevCatch</strong> | AI Phone Agent for Local Businesses | <a href="tel:+18882966230" style="color:#3b82f6;">+1 (888) 296-6230</a></p>
-  <p style="margin-top:8px;">&copy; 2026 Diesel Dust Inc. All rights reserved.</p>
+<footer>
+  <div class="footer-logo"><span>Rev</span>Catch</div>
+  <p>AI phone agent for electrical contractors · <a href="https://revcatchparts.com">revcatchparts.com</a></p>
 </footer>
+
 </body>
 </html>
