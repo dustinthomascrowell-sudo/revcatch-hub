@@ -1,6 +1,6 @@
 /* v8sohc replacement, 28 Oct 2026.
    The previous SOHC-V8 photo rendered an incorrect exhaust port count on
-   the near cylinder head. Dustin spotted it on the 4.7L PowerTech card.
+   the near cylinder head. It was spotted on the 4.7L PowerTech card.
    This one was verified by eye before use: exactly FOUR exhaust ports on
    the near head (four cylinders per bank = V8), plain unmarked valve
    covers, no displacement lettering anywhere. */

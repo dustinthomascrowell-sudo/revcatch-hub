@@ -3,7 +3,7 @@
 
 /* ---- Core return deadline -------------------------------------------
    CORE_DAYS is the single source of truth for the return window and it
-   is also written into the copy on cores.html. If Derek's supplier runs
+   is also written into the copy on cores.html. If the supplier runs
    a different window, change this number and the one sentence in the
    callout at the top of cores.html. 30 days is the industry norm and is
    PENDING CONFIRMATION against the supplier agreement. */
