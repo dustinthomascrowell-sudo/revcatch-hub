@@ -34,10 +34,10 @@ function coreCalc() {
     } else if (left >= 0) {
       tone = 'warn'; head = 'Return by ' + fmt;
       note = (left === 0 ? 'That is today.' : left + ' day' + (left === 1 ? '' : 's') + ' left.') +
-             ' Schedule the pickup now, or call or text us and we will extend the window.';
+             ' Schedule the pickup now, or call us at (469) 436-5112 and we will extend the window.';
     } else {
       tone = 'warn'; head = 'The window closed on ' + fmt;
-      note = 'That was ' + Math.abs(left) + ' days ago. Call or text us before you do anything else — we have never refused an extension, but we do need to hear from you.';
+      note = 'That was ' + Math.abs(left) + ' days ago. Call us at (469) 436-5112 before you do anything else — we have never refused an extension, but we do need to hear from you.';
     }
     out.className = 'calc-out ' + tone;
     out.innerHTML = '<b>' + head + '</b>' +
